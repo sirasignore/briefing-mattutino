@@ -1,22 +1,56 @@
 name: Genera briefing
 on:
+  schedule:
+    - cron: "30 4 * * *"
+    - cron: "30 5 * * *"
+    - cron: "30 6 * * *"
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: briefing
+  cancel-in-progress: false
 jobs:
   genera:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - name: Decidi se partire
+        id: decidi
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            echo "parti=si" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          ORA=$((10#$(TZ=Europe/Rome date +%H%M)))
+          OGGI=$(TZ=Europe/Rome date +%F)
+          if [ "$ORA" -lt 600 ] || [ "$ORA" -gt 930 ]; then
+            echo "Fuori orario (ora italiana $ORA): non faccio nulla."
+            echo "parti=no" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ -f "docs/archivio/${OGGI}.html" ]; then
+            echo "Il briefing di oggi esiste già: non faccio nulla."
+            echo "parti=no" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "parti=si" >> "$GITHUB_OUTPUT"
+          echo "Parto con il briefing di oggi."
       - uses: actions/setup-python@v5
+        if: steps.decidi.outputs.parti == 'si'
         with:
           python-version: "3.12"
-      - run: pip install requests feedparser markdown
-      - run: python genera_briefing.py
+      - name: Installa i componenti
+        if: steps.decidi.outputs.parti == 'si'
+        run: pip install requests feedparser markdown
+      - name: Scrivi il briefing
+        if: steps.decidi.outputs.parti == 'si'
+        run: python genera_briefing.py
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       - name: Salva la pagina
+        if: steps.decidi.outputs.parti == 'si'
         run: |
           git config user.name "briefing-bot"
           git config user.email "briefing-bot@users.noreply.github.com"
