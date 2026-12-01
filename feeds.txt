@@ -1,0 +1,28 @@
+[ECONOMIA E MERCATI]
+https://www.ansa.it/sito/notizie/economia/economia_rss.xml
+https://www.repubblica.it/rss/economia/rss2.0.xml
+https://xml2.corriereobjects.it/rss/economia.xml
+https://feeds.bbci.co.uk/news/business/rss.xml
+https://www.cnbc.com/id/100003114/device/rss/rss.html
+https://www.cnbc.com/id/20910258/device/rss/rss.html
+https://feeds.content.dowjones.io/public/rss/mw_topstories
+https://www.federalreserve.gov/feeds/press_all.xml
+https://www.ecb.europa.eu/rss/press.html
+
+[POLITICA ITALIANA]
+https://www.ansa.it/sito/notizie/politica/politica_rss.xml
+https://www.repubblica.it/rss/politica/rss2.0.xml
+https://xml2.corriereobjects.it/rss/politica.xml
+https://www.ilpost.it/feed/
+
+[EUROPA]
+https://www.euractiv.com/feed/
+https://www.politico.eu/feed/
+
+[MONDO E GEOPOLITICA]
+https://feeds.bbci.co.uk/news/world/rss.xml
+https://www.aljazeera.com/xml/rss/all.xml
+https://www.theguardian.com/world/rss
+https://rss.nytimes.com/services/xml/rss/nyt/World.xml
+https://feeds.npr.org/1004/rss.xml
+https://www.ansa.it/sito/notizie/mondo/mondo_rss.xml
